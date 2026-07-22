@@ -448,6 +448,43 @@ async def id(ctx, source, media_type, id):
             await main.rip()
 
 
+@rip.command()
+@click.option("--host", default="127.0.0.1", help="Host to bind the UI server to.")
+@click.option("--port", default=8000, type=int, help="Port to bind the UI server to.")
+@click.option(
+    "--no-browser",
+    help="Do not open the UI in a browser automatically.",
+    is_flag=True,
+    default=False,
+)
+@click.pass_context
+def ui(ctx, host, port, no_browser):
+    """Launch the web UI for searching and downloading tracks."""
+    if ctx.obj["config"] is None:
+        return
+
+    try:
+        import uvicorn
+
+        from ..ui.server import create_app
+    except ImportError:
+        console.print(
+            "[red]Web UI dependencies are not installed."
+            " Install them with [bold]pip install streamrip[ui][/bold]",
+        )
+        return
+
+    app = create_app(ctx.obj["config"])
+    url = f"http://{host}:{port}"
+    if not no_browser:
+        import threading
+        import webbrowser
+
+        threading.Timer(1.0, webbrowser.open, args=(url,)).start()
+    console.print(f"[green]Serving streamrip UI at [bold cyan]{url}[/bold cyan]")
+    uvicorn.run(app, host=host, port=port, log_level="warning")
+
+
 async def latest_streamrip_version(verify_ssl: bool = True) -> tuple[str, str | None]:
     """Get the latest streamrip version from PyPI and release notes from GitHub.
 

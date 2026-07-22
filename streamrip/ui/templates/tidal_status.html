@@ -1,0 +1,10 @@
+{% if state == "pending" %}
+<div class="tidal-flow" hx-get="/settings/tidal/poll" hx-trigger="every 4s" hx-swap="outerHTML">
+  <p>Go to <a href="{{ url }}" target="_blank" rel="noopener">{{ url }}</a> to log in to Tidal.</p>
+  <p class="muted">Waiting for authorization...</p>
+</div>
+{% elif state == "done" %}
+<div class="tidal-flow"><p class="message ok">Tidal login successful.</p></div>
+{% else %}
+<div class="tidal-flow"><p class="message error">Tidal login failed: {{ error }}</p></div>
+{% endif %}

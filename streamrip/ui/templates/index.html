@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Download by URL</h2>
+  <form hx-post="/download/url" hx-target="#url-message" hx-swap="innerHTML">
+    <textarea name="urls" rows="3" placeholder="Paste track, album or playlist URLs, one per line"></textarea>
+    <button type="submit">Download</button>
+  </form>
+  <div id="url-message"></div>
+</section>
+
+<section class="card">
+  <h2>Search</h2>
+  <form hx-post="/search" hx-target="#search-results" hx-swap="innerHTML" class="row">
+    <select name="source">
+      {% for s in sources %}<option value="{{ s }}">{{ s|capitalize }}</option>{% endfor %}
+    </select>
+    <select name="media_type">
+      {% for m in media_types %}<option value="{{ m }}">{{ m|capitalize }}</option>{% endfor %}
+    </select>
+    <input type="text" name="query" placeholder="Artist, album, track..." required>
+    <button type="submit">Search</button>
+  </form>
+  <div id="search-results"></div>
+</section>
+
+<section class="card">
+  <h2>Queue</h2>
+  <div id="queue-panel" hx-get="/queue" hx-trigger="load, every 1s" hx-swap="innerHTML"></div>
+</section>
+{% endblock %}

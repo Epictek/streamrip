@@ -1,0 +1,30 @@
+{% if jobs %}
+  {% for job in jobs %}
+  <div class="job {{ job.status }}">
+    <div class="job-header">
+      <span class="badge">{{ job.status }}</span>
+      <span class="label">{{ job.label }}</span>
+      {% if job.status == "queued" %}
+      <button hx-post="/queue/{{ job.id }}/cancel" hx-target="#queue-panel" hx-swap="innerHTML">Cancel</button>
+      {% endif %}
+    </div>
+    {% if job.error %}<div class="error">{{ job.error }}</div>{% endif %}
+    {% if job.status == "running" and job.id == active_id %}
+      {% if progress.titles %}<div class="titles">Downloading {{ progress.titles|join(", ") }}</div>{% endif %}
+      {% for t in progress.tracks %}
+      <div class="track">
+        <span class="track-desc">{{ t.desc }}</span>
+        <div class="bar"><div class="fill" style="width: {{ '%.1f'|format(t.percent) }}%"></div></div>
+        <span class="pct">{{ '%.0f'|format(t.percent) }}%</span>
+        <span class="size">{{ t.downloaded|fmt_bytes }} / {{ t.total|fmt_bytes }}</span>
+      </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% if jobs|selectattr("status", "in", ["done", "error", "cancelled"])|list %}
+  <button hx-post="/queue/clear" hx-target="#queue-panel" hx-swap="innerHTML" class="secondary">Clear finished</button>
+  {% endif %}
+{% else %}
+<p class="muted">Queue is empty.</p>
+{% endif %}

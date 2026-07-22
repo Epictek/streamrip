@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Failed downloads</h2>
+  {% if failed %}
+  <table>
+    <thead><tr><th>Source</th><th>Type</th><th>ID</th></tr></thead>
+    <tbody>
+      {% for source, media_type, id in failed %}
+      <tr><td>{{ source }}</td><td>{{ media_type }}</td><td>{{ id }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <form method="post" action="/history/retry-failed">
+    <button type="submit">Retry all failed</button>
+  </form>
+  {% else %}
+  <p class="muted">No failed downloads.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Downloaded ({{ downloads_count }})</h2>
+  {% if downloads_recent %}
+  <ul class="downloads">
+    {% for d in downloads_recent %}<li>{{ d }}</li>{% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">Nothing downloaded yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

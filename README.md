@@ -66,6 +66,17 @@ from the `dev` branch with the following command
 pip3 install git+https://github.com/nathom/streamrip.git@dev
 ```
 
+### Web UI
+
+An optional browser-based UI is available for searching and downloading tracks. Install the extra dependencies and launch it with:
+
+```bash
+pip3 install "streamrip[ui]"
+rip ui
+```
+
+This starts a local server (default `http://127.0.0.1:8000`) and opens it in your browser. It supports search and URL downloads, a live download queue with progress bars, download history, and a settings page for quality, conversion, and credentials. Use `rip ui --help` for host/port options.
+
 ## Example Usage
 
 **For Tidal and Qobuz, you NEED a premium subscription.**

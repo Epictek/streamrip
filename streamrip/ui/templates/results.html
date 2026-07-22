@@ -1,0 +1,18 @@
+{% if results %}
+<ul class="results">
+  {% for r in results %}
+  <li>
+    <span class="desc">{{ r.desc }}</span>
+    <form hx-post="/download/id" hx-target="this" hx-swap="innerHTML" class="inline">
+      <input type="hidden" name="source" value="{{ r.source }}">
+      <input type="hidden" name="media_type" value="{{ r.media_type }}">
+      <input type="hidden" name="id" value="{{ r.id }}">
+      <input type="hidden" name="desc" value="{{ r.desc }}">
+      <button type="submit">Download</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">No results found.</p>
+{% endif %}

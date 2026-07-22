@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Settings</h2>
+  {% if saved %}<div class="message ok">Settings saved.</div>{% endif %}
+  <form method="post" action="/settings">
+    <label>Download folder
+      <input type="text" name="folder" value="{{ folder }}">
+    </label>
+    <label>Quality (0&ndash;4)
+      <select name="quality">
+        {% for q in range(5) %}
+        <option value="{{ q }}"{% if q == quality %} selected{% endif %}>{{ q }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Convert to
+      <select name="codec">
+        <option value=""{% if not codec %} selected{% endif %}>Disabled</option>
+        {% for c in codecs %}
+        <option value="{{ c }}"{% if codec == c %} selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <h3>Credentials</h3>
+    <ul class="auth-status">
+      {% for source, ok in auth.items() %}
+      <li>{{ source|capitalize }}:
+        {% if ok %}<span class="badge done">logged in</span>
+        {% else %}<span class="badge error">not logged in</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <label>Qobuz email
+      <input type="text" name="qobuz_email" value="{{ qobuz_email }}">
+    </label>
+    <label>Qobuz password
+      <input type="password" name="qobuz_password" placeholder="(leave blank to keep current)">
+    </label>
+    <label>Deezer ARL
+      <input type="text" name="deezer_arl" placeholder="{% if deezer_arl_set %}(saved){% endif %}">
+    </label>
+    <label>SoundCloud client ID
+      <input type="text" name="soundcloud_client_id" placeholder="{% if soundcloud_client_id_set %}(saved){% endif %}">
+    </label>
+    <button type="submit">Save</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Tidal login</h2>
+  <p class="muted">Opens tidal.com/link in your browser to authorize streamrip.</p>
+  <button hx-post="/settings/tidal/start" hx-target="#tidal-status" hx-swap="innerHTML">Start Tidal login</button>
+  <div id="tidal-status"></div>
+</section>
+{% endblock %}
